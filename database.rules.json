@@ -1,0 +1,42 @@
+{
+  "rules": {
+    ".read": true,
+    ".write": true,
+    "roles": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": true
+      }
+    },
+    "cfg": {
+      ".read": true,
+      ".write": "auth != null && root.child('roles').child(auth.uid).child('role').val() === 'admin'"
+    },
+    "show": {
+      ".read": true,
+      ".write": "auth != null && root.child('roles').child(auth.uid).child('role').val() === 'admin'"
+    },
+    "scores": {
+      ".read": true,
+      "$category": {
+        "$contestant": {
+          "$judgeIndex": {
+            ".write": "auth != null && (root.child('roles').child(auth.uid).child('role').val() === 'admin' || (root.child('roles').child(auth.uid).child('role').val() === 'judge' && root.child('roles').child(auth.uid).child('judgeIndex').val() == $judgeIndex && !root.child('sub').child($category).child($contestant).child($judgeIndex).exists()))"
+          }
+        }
+      },
+      ".write": "auth != null && root.child('roles').child(auth.uid).child('role').val() === 'admin'"
+    },
+    "sub": {
+      ".read": true,
+      "$category": {
+        "$contestant": {
+          "$judgeIndex": {
+            ".write": "auth != null && (root.child('roles').child(auth.uid).child('role').val() === 'admin' || (root.child('roles').child(auth.uid).child('role').val() === 'judge' && root.child('roles').child(auth.uid).child('judgeIndex').val() == $judgeIndex && !data.exists()))"
+          }
+        }
+      },
+      ".write": "auth != null && root.child('roles').child(auth.uid).child('role').val() === 'admin'"
+    }
+  }
+}

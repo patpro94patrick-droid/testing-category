@@ -1,0 +1,23 @@
+GITHUB PAGES UPLOAD
+
+Upload ALL CONTENTS of this folder to the ROOT of your GitHub repository. Keep index.html, styles.css, animations.css, app.js, firebase-config.js, and the other support files together at the root.
+
+BEFORE PUBLISHING
+1. Change the five passwords that were shared in chat. Do not put passwords in files or GitHub.
+2. Replace the placeholders in firebase-config.js with the Firebase Web App config from Project settings > Your apps > SDK setup and configuration > Config.
+3. In Firebase Realtime Database > Data, create /roles and add role records for the five users using their full Firebase Authentication UIDs. See FIREBASE-ROLE-SETUP.txt.
+4. Publish database.rules.json in Realtime Database > Rules.
+5. Confirm Email/Password is enabled in Firebase Authentication.
+
+ROLE RECORDS
+- Admin UID: { "role": "admin" }
+- Judge 1 UID: { "role": "judge", "judgeIndex": 0 }
+- Judge 2 UID: { "role": "judge", "judgeIndex": 1 }
+- Judge 3 UID: { "role": "judge", "judgeIndex": 2 }
+- Judge 4 UID: { "role": "judge", "judgeIndex": 3 }
+The four judge indexes must match the order of judge display names entered in the Admin page. Do not share UIDs publicly if avoidable; never share passwords.
+
+PUBLISH
+GitHub repository > Settings > Pages > Build and deployment > Deploy from a branch > main > /(root) > Save. Wait for deployment and open the Pages URL.
+
+The site uses JavaScript (not Java). Public visitors can view the board. Judges sign in at #/judge and administrators at #/admin. The admin must initialize setup, set four judge display names in index order, and add contestants/criteria.
